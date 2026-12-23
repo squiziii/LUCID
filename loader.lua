@@ -1,0 +1,38 @@
+-- LUCID (порт для Matcha LuaVM) — отдельный лоадер.
+-- Запуск в Matcha:
+--   loadstring(httpget("https://raw.githubusercontent.com/squiziii/LUCID/main/loader.lua"))()
+local BASE = "https://raw.githubusercontent.com/squiziii/LUCID/main/"
+local FILE = "lucid_matcha.lua"
+
+local function fetch(u)
+    if type(httpget) == "function" then
+        local ok, src = pcall(httpget, u)
+        if ok and type(src) == "string" and src ~= "" then return src end
+    end
+    if game ~= nil then
+        local ok, src = pcall(function() return game:HttpGet(u) end)
+        if ok and type(src) == "string" and src ~= "" then return src end
+    end
+    return nil
+end
+
+local src = fetch(BASE .. FILE .. "?v=" .. tostring(os.time()))
+if type(src) ~= "string" or src == "" then
+    if type(notify) == "function" then pcall(notify, "LUCID: пустой ответ", "Loader", 6) end
+    return
+end
+
+local ok, err = pcall(function()
+    local fn = loadstring(src, "=" .. FILE)
+    assert(type(fn) == "function", "compile failed")
+    fn()
+end)
+
+if not ok then
+    local msg = "LUCID: " .. tostring(err)
+    pcall(function() print("[Loader] " .. msg) end)
+    if type(notify) == "function" then pcall(notify, msg, "Loader", 8)
+    elseif type(warn) == "function" then pcall(warn, "[Loader] " .. msg) end
+elseif type(notify) == "function" then
+    pcall(notify, "LUCID загружен", "Loader", 4)
+end
