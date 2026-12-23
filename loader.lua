@@ -1,6 +1,4 @@
--- LUCID (порт для Matcha LuaVM) — отдельный лоадер.
--- Запуск в Matcha:
---   loadstring(httpget("https://raw.githubusercontent.com/squiziii/LUCID/main/loader.lua"))()
+
 local BASE = "https://raw.githubusercontent.com/squiziii/LUCID/main/"
 local FILE = "lucid_matcha.lua"
 
